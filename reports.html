@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Library System</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body class="with-white-heading">
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h1>Library Management System</h1>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" class="nav-btn">Dashboard</a>
+                <a href="books.html" class="nav-btn">Books</a>
+                <a href="members.html" class="nav-btn">Members</a>
+                <a href="loans.html" class="nav-btn">Loans</a>
+                <a href="reports.html" class="nav-btn active">Reports</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <div class="page-header">
+                <h2>Reports & Analytics</h2>
+                <p>Generate and view library reports</p>
+            </div>
+
+            <div class="action-grid">
+                <div class="action-card" onclick="generateReport('circulation')">
+                    <div class="action-card-icon">📊</div>
+                    <h3>Book Circulation Report</h3>
+                    <p>View most borrowed books and circulation statistics</p>
+                    <button class="btn-primary mt-10">Generate Report</button>
+                </div>
+                <div class="action-card" onclick="generateReport('fines')">
+                    <div class="action-card-icon">💰</div>
+                    <h3>Fine Collection Report</h3>
+                    <p>View fine collection details and payment history</p>
+                    <button class="btn-primary mt-10">Generate Report</button>
+                </div>
+                <div class="action-card" onclick="generateReport('overdue')">
+                    <div class="action-card-icon">📅</div>
+                    <h3>Overdue Books Report</h3>
+                    <p>View all overdue books and members</p>
+                    <button class="btn-primary mt-10">Generate Report</button>
+                </div>
+                <div class="action-card" onclick="generateReport('members')">
+                    <div class="action-card-icon">👥</div>
+                    <h3>Member Activity Report</h3>
+                    <p>View member borrowing history and activity</p>
+                    <button class="btn-primary mt-10">Generate Report</button>
+                </div>
+                <div class="action-card" onclick="generateReport('inventory')">
+                    <div class="action-card-icon">📚</div>
+                    <h3>Book Inventory Report</h3>
+                    <p>Complete list of all books in the library</p>
+                    <button class="btn-primary mt-10">Generate Report</button>
+                </div>
+                <div class="action-card" onclick="generateReport('monthly')">
+                    <div class="action-card-icon">📈</div>
+                    <h3>Monthly Statistics</h3>
+                    <p>Monthly overview of library operations</p>
+                    <button class="btn-primary mt-10">Generate Report</button>
+                </div>
+            </div>
+
+            <div id="reportDisplay" class="report-display">
+                <div class="page-header">
+                    <h2 id="reportTitle">Report Details</h2>
+                </div>
+                <div class="table-container">
+                    <table id="reportTable">
+                        <thead id="reportTableHead">
+                        </thead>
+                        <tbody id="reportTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Check - ADDED -->
+    <script src="auth-check.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

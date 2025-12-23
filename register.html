@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Library Management System</title>
+    <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-section">
+                <div class="logo-icon">📚</div>
+                <h1>Create Account</h1>
+                <p>Register as a new account</p>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegistration(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regUsername">Username *</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username" required minlength="4">
+                    <small class="form-note">Minimum 4 characters</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password *</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required minlength="6">
+                    <small class="form-note">Minimum 6 characters</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="+92-300-1234567" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regRole">Register As *</label>
+                    <select id="regRole" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="librarian">Librarian</option>
+                        <option value="admin">Administrator (Requires Approval)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>I agree to the Terms and Conditions</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="login-btn">Register</button>
+
+                <div class="text-center mt-20">
+                    <p class="form-note">
+                        Already have an account? 
+                        <a href="login.html" class="link-primary">Login here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-section">
+            <h2>Join Our Library System</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Access</h3>
+                    <p>Your account is protected with industry-standard security</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Quick Setup</h3>
+                    <p>Get started in minutes with our simple registration</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Full Access</h3>
+                    <p>Access all library management features after approval</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>

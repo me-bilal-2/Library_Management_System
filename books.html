@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Management - Library System</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body class="with-white-heading">
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h1>Library Management System</h1>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" class="nav-btn">Dashboard</a>
+                <a href="books.html" class="nav-btn active">Books</a>
+                <a href="members.html" class="nav-btn">Members</a>
+                <a href="loans.html" class="nav-btn">Loans</a>
+                <a href="reports.html" class="nav-btn">Reports</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <div class="page-header">
+                <h2>Books Management</h2>
+                <p>Manage your library's book collection</p>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search books by title, author, ISBN..." onkeyup="searchBooks()">
+            </div>
+
+            <button class="btn-primary" onclick="toggleForm('bookForm')">+ Add New Book</button>
+
+            <div id="bookForm" class="form-hidden">
+                <div class="form-container">
+                    <h3 class="mb-20">Add New Book</h3>
+                    <form id="addBookForm" onsubmit="addBook(event)">
+                        <div class="form-group">
+                            <label>Title *</label>
+                            <input type="text" id="bookTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Author *</label>
+                            <input type="text" id="bookAuthor" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ISBN *</label>
+                            <input type="text" id="bookISBN" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Genre *</label>
+                            <select id="bookGenre" required>
+                                <option value="">Select Genre</option>
+                                <option>Fiction</option>
+                                <option>Non-Fiction</option>
+                                <option>Science</option>
+                                <option>History</option>
+                                <option>Technology</option>
+                                <option>Biography</option>
+                                <option>Mystery</option>
+                                <option>Romance</option>
+                                <option>Thriller</option>
+                                <option>Fantasy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Publisher *</label>
+                            <input type="text" id="bookPublisher" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Copies Available *</label>
+                            <input type="number" id="bookCopies" min="1" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Book</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="booksTable">
+                    <thead>
+                        <tr>
+                            <th>Book ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Genre</th>
+                            <th>ISBN</th>
+                            <th>Publisher</th>
+                            <th>Available</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>B001</td>
+                            <td>The Great Gatsby</td>
+                            <td>F. Scott Fitzgerald</td>
+                            <td>Fiction</td>
+                            <td>978-0-7432-7356-5</td>
+                            <td>Scribner</td>
+                            <td>3/5</td>
+                            <td class="action-btns">
+                                <button class="btn-view" onclick="viewBook('B001')">View</button>
+                                <button class="btn-edit" onclick="editBook('B001')">Edit</button>
+                                <button class="btn-delete" onclick="deleteBook('B001')">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>B002</td>
+                            <td>1984</td>
+                            <td>George Orwell</td>
+                            <td>Fiction</td>
+                            <td>978-0-452-28423-4</td>
+                            <td>Penguin Books</td>
+                            <td>2/4</td>
+                            <td class="action-btns">
+                                <button class="btn-view" onclick="viewBook('B002')">View</button>
+                                <button class="btn-edit" onclick="editBook('B002')">Edit</button>
+                                <button class="btn-delete" onclick="deleteBook('B002')">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>B003</td>
+                            <td>To Kill a Mockingbird</td>
+                            <td>Harper Lee</td>
+                            <td>Fiction</td>
+                            <td>978-0-06-112008-4</td>
+                            <td>HarperCollins</td>
+                            <td>5/5</td>
+                            <td class="action-btns">
+                                <button class="btn-view" onclick="viewBook('B003')">View</button>
+                                <button class="btn-edit" onclick="editBook('B003')">Edit</button>
+                                <button class="btn-delete" onclick="deleteBook('B003')">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>B004</td>
+                            <td>The Catcher in the Rye</td>
+                            <td>J.D. Salinger</td>
+                            <td>Fiction</td>
+                            <td>978-0-316-76948-0</td>
+                            <td>Little, Brown</td>
+                            <td>1/3</td>
+                            <td class="action-btns">
+                                <button class="btn-view" onclick="viewBook('B004')">View</button>
+                                <button class="btn-edit" onclick="editBook('B004')">Edit</button>
+                                <button class="btn-delete" onclick="deleteBook('B004')">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>B005</td>
+                            <td>Pride and Prejudice</td>
+                            <td>Jane Austen</td>
+                            <td>Romance</td>
+                            <td>978-0-14-143951-8</td>
+                            <td>Penguin Classics</td>
+                            <td>4/4</td>
+                            <td class="action-btns">
+                                <button class="btn-view" onclick="viewBook('B005')">View</button>
+                                <button class="btn-edit" onclick="editBook('B005')">Edit</button>
+                                <button class="btn-delete" onclick="deleteBook('B005')">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Check - ADDED -->
+    <script src="auth-check.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

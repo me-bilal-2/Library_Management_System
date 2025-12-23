@@ -1,0 +1,119 @@
+/* Use site theme colors while keeping layout of the login page */
+.login-container {
+    display: flex;
+    max-width: 1200px;
+    width: 90%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    min-height: 560px;
+}
+
+.login-box {
+    flex: 1;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--text-main);
+}
+
+.logo-section { text-align: left; margin-bottom: 22px; }
+
+.logo-icon {
+    width: 64px; height: 64px; border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white; font-size: 30px; margin-bottom: 10px;
+}
+
+.logo-section h1 { color: var(--text-main); font-size: 20px; margin-bottom: 6px; }
+.logo-section p { color: var(--text-muted); font-size: 13px; }
+
+.form-group { margin-bottom: 18px; }
+.form-group label { color: var(--text-muted); font-weight: 700; margin-bottom: 8px; display:block; }
+
+.form-group input, .form-group select {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); color: var(--text-main);
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--accent-primary); box-shadow: 0 0 0 6px rgba(99,102,241,0.06); outline: none;
+}
+
+.remember-forgot { display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px; }
+.checkbox-container { color: var(--text-muted); }
+.forgot-password { color: var(--accent-primary); text-decoration:none; font-weight:700; }
+
+.login-btn {
+    width: 100%; padding: 14px; border-radius: 10px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: white; font-weight:800;
+}
+.login-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
+
+/* Make the role label and select text black on the login page */
+.form-group label[for="userRole"],
+#userRole {
+    color: var(--text-main);
+}
+
+#userRole option {
+    color: #000;
+}
+
+/* Blue hover animations for interactive / interactive-looking elements */
+:root { --hover-blue: #2563eb; }
+
+a, a:visited, .login-btn, button, input, select, .feature-item, .logo-icon, .feature-icon {
+    transition: color 200ms ease, background-color 220ms ease, transform 160ms ease, box-shadow 220ms ease;
+}
+
+a:hover, .link-primary:hover, .forgot-password:hover {
+    color: var(--hover-blue);
+    text-decoration: none;
+}
+
+.login-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
+
+.form-group input:hover, .form-group select:hover {
+    border-color: var(--hover-blue);
+    box-shadow: 0 0 0 6px rgba(37,99,235,0.06);
+}
+
+.feature-item:hover h3 {
+    color: var(--hover-blue);
+    transform: translateX(4px);
+}
+
+.logo-icon:hover, .feature-icon:hover {
+    box-shadow: 0 8px 24px rgba(37,99,235,0.08);
+    transform: translateY(-4px);
+}
+
+.demo-credentials { margin-top: 20px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 10px; border-left: 4px solid var(--accent-primary); color: var(--text-muted); }
+
+.info-section { flex: 1; padding: 36px 40px; color: var(--text-main); background: linear-gradient(180deg, rgba(99,102,241,0.06), rgba(168,85,247,0.03)); }
+.info-section h2 { font-size: 24px; margin-bottom: 18px; }
+
+.features { display:flex; flex-direction:column; gap:16px; }
+.feature-item { display:flex; gap:12px; align-items:flex-start; }
+.feature-icon { width:48px; height:48px; border-radius:12px; background: rgba(255,255,255,0.03); display:flex; align-items:center; justify-content:center; }
+.feature-item h3 { font-size:16px; margin-bottom:4px; }
+.feature-item p { color: var(--text-muted); font-size:13px; }
+
+.error-message { background: rgba(255,0,0,0.06); color: #ffb3b3; padding: 10px; border-radius: 8px; margin-bottom: 12px; display: none; border: 1px solid rgba(255,0,0,0.12); }
+.error-message.show { display:block; }
+
+@media (max-width: 968px) {
+    .login-container { flex-direction: column; }
+    .info-section { order: -1; padding: 26px; }
+    .login-box { padding: 28px; }
+}
+
+@media (max-width: 480px) {
+    .login-container { width: 95%; }
+    .logo-section h1 { font-size: 18px; }
+}

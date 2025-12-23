@@ -1,0 +1,26 @@
+{
+  "name": "library-backend",
+  "version": "1.0.0",
+  "description": "Backend for Library Management System (Express + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js",
+    "ps:start": "powershell -ExecutionPolicy Bypass -File manage-server.ps1 -Action start",
+    "ps:stop": "powershell -ExecutionPolicy Bypass -File manage-server.ps1 -Action stop",
+    "ps:restart": "powershell -ExecutionPolicy Bypass -File manage-server.ps1 -Action restart",
+    "ps:seed": "powershell -ExecutionPolicy Bypass -File manage-server.ps1 -Action seed",
+    "ps:status": "powershell -ExecutionPolicy Bypass -File manage-server.ps1 -Action status"
+  },
+  "dependencies": {
+    "sql.js": "^1.8.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}

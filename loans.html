@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans Management - Library System</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body class="with-white-heading">
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h1>Library Management System</h1>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" class="nav-btn">Dashboard</a>
+                <a href="books.html" class="nav-btn">Books</a>
+                <a href="members.html" class="nav-btn">Members</a>
+                <a href="loans.html" class="nav-btn active">Loans</a>
+                <a href="reports.html" class="nav-btn">Reports</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <div class="page-header">
+                <h2>Loan Management</h2>
+                <p>Issue and manage book loans</p>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search loans by loan ID, book, member, status..." onkeyup="searchLoans()">
+            </div>
+
+            <button class="btn-primary" onclick="toggleForm('loanForm')">+ Issue New Book</button>
+
+            <div id="loanForm" class="form-hidden">
+                <div class="form-container">
+                    <h3 class="mb-20">Issue Book</h3>
+                    <form id="addLoanForm" onsubmit="issueLoan(event)">
+                        <div class="form-group">
+                            <label>Member ID *</label>
+                            <input type="text" id="loanMemberId" placeholder="e.g., M001" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Book ID *</label>
+                            <input type="text" id="loanBookId" placeholder="e.g., B001" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Issue Date *</label>
+                            <input type="date" id="loanIssueDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date *</label>
+                            <input type="date" id="loanDueDate" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Issue Book</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="loansTable">
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Book Title</th>
+                            <th>Member Name</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>L001</td>
+                            <td>The Great Gatsby</td>
+                            <td>John Doe</td>
+                            <td>2024-11-01</td>
+                            <td>2024-11-15</td>
+                            <td>2024-11-14</td>
+                            <td>Returned</td>
+                            <td>$0</td>
+                            <td class="action-btns">
+                                <button class="btn-view" onclick="viewLoan('L001')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>L002</td>
+                            <td>1984</td>
+                            <td>Sarah Smith</td>
+                            <td>2024-11-20</td>
+                            <td>2024-12-04</td>
+                            <td>-</td>
+                            <td>Active</td>
+                            <td>$0</td>
+                            <td class="action-btns">
+                                <button class="btn-primary" onclick="returnBook('L002')">Return</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>L003</td>
+                            <td>To Kill a Mockingbird</td>
+                            <td>Ahmed Khan</td>
+                            <td>2024-11-10</td>
+                            <td>2024-11-24</td>
+                            <td>-</td>
+                            <td>Overdue</td>
+                            <td>$22</td>
+                            <td class="action-btns">
+                                <button class="btn-primary" onclick="returnBook('L003')">Return</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>L004</td>
+                            <td>Pride and Prejudice</td>
+                            <td>Maria Garcia</td>
+                            <td>2024-11-25</td>
+                            <td>2024-12-09</td>
+                            <td>-</td>
+                            <td>Active</td>
+                            <td>$0</td>
+                            <td class="action-btns">
+                                <button class="btn-primary" onclick="returnBook('L004')">Return</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>L005</td>
+                            <td>The Catcher in the Rye</td>
+                            <td>Ali Hassan</td>
+                            <td>2024-10-15</td>
+                            <td>2024-10-29</td>
+                            <td>2024-11-05</td>
+                            <td>Returned</td>
+                            <td>$35</td>
+                            <td class="action-btns">
+                                <button class="btn-view" onclick="viewLoan('L005')">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>L006</td>
+                            <td>1984</td>
+                            <td>John Doe</td>
+                            <td>2024-12-01</td>
+                            <td>2024-12-15</td>
+                            <td>-</td>
+                            <td>Active</td>
+                            <td>$0</td>
+                            <td class="action-btns">
+                                <button class="btn-primary" onclick="returnBook('L006')">Return</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Check - ADDED -->
+    <script src="auth-check.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

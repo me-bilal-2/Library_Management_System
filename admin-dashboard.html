@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body class="has-fixed-nav">
+  <div class="app-shell">
+    <header class="main-nav">
+      <div class="nav-left">
+        <div class="logo-icon">📚</div>
+        <div>
+          <h1>Library Admin</h1>
+          <div class="small">Manage loans & inventory</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <nav class="nav-links">
+          <a href="admin-dashboard.html">Dashboard</a>
+          <a href="books.html">Books</a>
+          <a href="members.html">Members</a>
+          <a href="loans.html">Loans</a>
+        </nav>
+        
+        <div class="top-actions">
+          <div class="user-pill">Admin • <span id="adminEmail"></span></div>
+          <button class="nav-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content glass-panel fade-in fold">
+      <div class="page-header">
+        <h2>Pending Loan Requests</h2>
+        <p class="small">Approve or deny incoming book requests</p>
+      </div>
+
+      <div class="quick-actions">
+        <div class="action-grid">
+          <div class="action-card" id="act-books">
+            <div class="action-card-icon">📚</div>
+            <h3>Books</h3>
+            <p>View, add, edit or delete books</p>
+          </div>
+          <div class="action-card" id="act-members">
+            <div class="action-card-icon">👥</div>
+            <h3>Members</h3>
+            <p>Manage library members</p>
+          </div>
+          <div class="action-card" id="act-loans">
+            <div class="action-card-icon">📋</div>
+            <h3>Loans</h3>
+            <p>Issue, return and view loans</p>
+          </div>
+          <div class="action-card" id="act-reports">
+            <div class="action-card-icon">📊</div>
+            <h3>Reports</h3>
+            <p>Generate circulation and overdue reports</p>
+          </div>
+          <div class="action-card" id="act-users">
+            <div class="action-card-icon">🔐</div>
+            <h3>Users</h3>
+            <p>Manage admin & librarian accounts</p>
+          </div>
+          <div class="action-card" id="act-activity">
+            <div class="action-card-icon">📝</div>
+            <h3>Activity</h3>
+            <p>View activity log and audit trail</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="requests" class="cards"></div>
+    </main>
+  </div>
+
+  <script src="auth-check.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const auth = requireLogin();
+    if (!auth) throw new Error('login required');
+    if (auth.user.role !== 'admin') {
+      alert('Access denied: admins only');
+      logout();
+    }
+    document.getElementById('adminEmail').textContent = auth.user.email;
+
+    async function loadRequests() {
+      const res = await authFetch('/api/loans/requests');
+      const list = await res.json();
+      const el = document.getElementById('requests');
+      el.innerHTML = '';
+      list.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'request-card';
+        card.innerHTML = `
+          <div class="request-main">
+            <div><strong>${r.book_title}</strong></div>
+            <div>Requested by: ${r.member_name} (${r.member_id})</div>
+            <div>Status: ${r.status}</div>
+          </div>
+          <div class="request-actions">
+            <button class="approve">Approve</button>
+            <button class="deny">Deny</button>
+          </div>
+        `;
+        card.querySelector('.approve').onclick = async () => {
+          const res = await authFetch('/api/loans/approve/' + r.id, { method: 'POST' });
+          if (res.ok) { alert('Approved'); loadRequests(); } else { const d = await res.json(); alert(d.error || 'Failed'); }
+        };
+        card.querySelector('.deny').onclick = async () => {
+          const res = await authFetch('/api/loans/deny/' + r.id, { method: 'POST' });
+          if (res.ok) { alert('Denied'); loadRequests(); } else { const d = await res.json(); alert(d.error || 'Failed'); }
+        };
+        el.appendChild(card);
+      });
+    }
+
+    loadRequests();
+  </script>
+  <script>
+    // Quick action navigation
+    document.getElementById('act-books').onclick = () => window.location.href = 'books.html';
+    document.getElementById('act-members').onclick = () => window.location.href = 'members.html';
+    document.getElementById('act-loans').onclick = () => window.location.href = 'loans.html';
+    document.getElementById('act-reports').onclick = () => window.location.href = 'reports.html';
+    document.getElementById('act-users').onclick = () => window.location.href = 'user-management.html';
+    document.getElementById('act-activity').onclick = () => window.location.href = 'activity-log.html';
+  </script>
+  <script src="ui.js"></script>
+</body>
+</html>

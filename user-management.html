@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Library Management System</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h1>Library Management System</h1>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" class="nav-btn">Dashboard</a>
+                <a href="books.html" class="nav-btn">Books</a>
+                <a href="members.html" class="nav-btn">Members</a>
+                <a href="loans.html" class="nav-btn">Loans</a>
+                <a href="reports.html" class="nav-btn">Reports</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <div class="page-header">
+                <h2>User Management</h2>
+                <p>Manage system users and their permissions (Admin Only)</p>
+            </div>
+
+            <div class="controls-row">
+                <select id="filterStatus" onchange="filterUsers()" class="form-control">
+                    <option value="all">All Users</option>
+                    <option value="active">Active</option>
+                    <option value="pending">Pending Approval</option>
+                    <option value="suspended">Suspended</option>
+                </select>
+
+                <select id="filterRole" onchange="filterUsers()" class="form-control">
+                    <option value="all">All Roles</option>
+                    <option value="admin">Administrator</option>
+                    <option value="librarian">Librarian</option>
+                </select>
+
+                <button class="btn-primary" onclick="clearFilters()">Clear Filters</button>
+            </div>
+
+            <div class="table-container">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Registration Date</th>
+                            <th>Last Login</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-40">
+                <h3 class="mb-20">User Statistics</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <div class="number" id="totalUsers">0</div>
+                        <p>All registered users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Users</h3>
+                        <div class="number" id="activeUsers">0</div>
+                        <p>Currently active</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Approval</h3>
+                        <div class="number" id="pendingUsers">0</div>
+                        <p>Awaiting activation</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Administrators</h3>
+                        <div class="number" id="adminUsers">0</div>
+                        <p>Admin accounts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-check.js"></script>
+    <script src="user-management.js"></script>
+</body>
+</html>

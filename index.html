@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+        <!-- Debug override removed — all styles live in styles.css -->
+</head>
+<body>
+    <main class="home">
+        <header class="main-nav">
+                <div class="nav-left">
+                <div class="logo-icon">📚</div>
+                <div>
+                    <h1>Library Management</h1>
+                    <div class="small">Smart. Simple. Secure.</div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="books.html">Books</a>
+                    <a href="members.html">Members</a>
+                    <a href="reports.html">Reports</a>
+                </nav>
+                <!-- Get Started removed from nav (kept in hero) -->
+            </div>
+        </header>
+
+        <section class="hero fold">
+            <div class="hero-left">
+                <h2>Manage books, members and loans effortlessly</h2>
+                <p class="lead">A lightweight library system with role-based access, request workflow, and automated fines for overdue returns.</p>
+                <div class="hero-cta">
+                    <a class="btn-primary" href="register.html">Get Started</a>
+                    <a class="nav-btn" href="login.html">Sign In</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="card-anim">
+                    <div class="card">📚 Books</div>
+                    <div class="card">👥 Members</div>
+                    <div class="card">📄 Loans</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features fold">
+            <div class="feature">
+                <h3>Role-based access</h3>
+                <p>Students request books; admins approve and manage inventory.</p>
+            </div>
+            <div class="feature">
+                <h3>Automated fines</h3>
+                <p>Late returns automatically compute fines per overdue day.</p>
+            </div>
+            <div class="feature">
+                <h3>Activity log</h3>
+                <p>Track requests, approvals and returns for audit.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Check - ADDED -->
+    <script src="auth-check.js"></script>
+    <script src="script.js"></script>
+    <script src="ui.js"></script>
+    
+    <!-- side quick-links removed (cards restored in hero) -->
+
+    <!-- fixed-text removed per request -->
+</body>
+</html>

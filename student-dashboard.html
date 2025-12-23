@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body class="has-fixed-nav">
+  <div class="app-shell">
+    <div class="topbar glass-panel">
+      <div class="brand">
+        <div class="logo-icon">📚</div>
+        <div>
+          <h1>Student Portal</h1>
+          <p class="small">Request books and track loans</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="user-pill">Student • <span id="studentEmail"></span></div>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    
+    <main class="content glass-panel fade-in fold">
+      <div class="page-header">
+        <h2>Available Books</h2>
+        <p class="small">Browse and request available copies</p>
+      </div>
+
+      <div id="booksList" class="cards"></div>
+
+      <div class="page-header">
+        <h2>Your Loans</h2>
+        <p class="small">Active loans and return options</p>
+      </div>
+      <div class="table-card table-container">
+        <table id="student-loans-table">
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Status</th>
+              <th>Issue</th>
+              <th>Due</th>
+              <th>Fine</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="auth-check.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const auth = requireLogin();
+    if (!auth) throw new Error('login required');
+    if (auth.user.role !== 'student') {
+      alert('Access denied: students only');
+      logout();
+    }
+    document.getElementById('studentEmail').textContent = auth.user.email;
+
+    function renderBooks(books) {
+      const el = document.getElementById('booksList');
+      el.innerHTML = '';
+      books.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.innerHTML = `
+          <div class="book-title">${b.title}</div>
+          <div class="book-author">${b.author}</div>
+          <div class="book-meta">Available: ${b.available_copies}/${b.total_copies}</div>
+          <div class="book-actions"></div>
+        `;
+        const actions = card.querySelector('.book-actions');
+        const btn = document.createElement('button');
+        btn.textContent = 'Request Book';
+        btn.disabled = b.available_copies <= 0;
+        btn.onclick = async () => {
+          const res = await authFetch('/api/loans/request', { method: 'POST', body: JSON.stringify({ book_id: b.id }) });
+          if (res.ok) { alert('Request submitted'); loadLoans(); } else { const d = await res.json(); alert(d.error || 'Request failed'); }
+        };
+        actions.appendChild(btn);
+        el.appendChild(card);
+      });
+    }
+
+    async function loadBooks() {
+      const res = await authFetch('/api/books');
+      const list = await res.json();
+      renderBooks(list);
+    }
+
+    async function loadLoans() {
+      const res = await authFetch('/api/loans');
+      const list = await res.json();
+      // find loans for this member by matching member email via members table lookup
+      const myEmail = auth.user.email;
+      // Fetch members to map member id -> email
+      const membersRes = await authFetch('/api/members');
+      const members = await membersRes.json();
+      const member = members.find(m => m.email === myEmail);
+      const my = member ? list.filter(l => l.member_id === member.id) : [];
+
+      const table = document.getElementById('student-loans-table');
+      const tbody = table.querySelector('tbody');
+      tbody.innerHTML = '';
+      if (my.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.textContent = 'No loans';
+        td.style.padding = '18px';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      my.forEach(l => {
+        const tr = document.createElement('tr');
+        const overdue = l.due_date && new Date().toISOString().split('T')[0] > l.due_date;
+        const tdBook = document.createElement('td'); tdBook.textContent = l.book_title || '-';
+        const tdStatus = document.createElement('td'); tdStatus.textContent = l.status + (overdue ? ' (Overdue)' : '');
+        const tdIssue = document.createElement('td'); tdIssue.textContent = l.issue_date || '-';
+        const tdDue = document.createElement('td'); tdDue.textContent = l.due_date || '-';
+        const tdFine = document.createElement('td'); tdFine.textContent = l.fine || 0;
+        const tdActions = document.createElement('td');
+
+        if (l.status === 'active' && !l.return_date) {
+          const ret = document.createElement('button');
+          ret.className = 'btn-view';
+          ret.textContent = 'Return';
+          ret.onclick = async () => {
+            const r = await authFetch('/api/loans/return/' + l.id, { method: 'POST' });
+            if (r.ok) { alert('Returned'); loadLoans(); loadBooks(); } else { const d = await r.json(); alert(d.error || 'Return failed'); }
+          };
+          tdActions.appendChild(ret);
+        } else {
+          tdActions.textContent = '-';
+        }
+
+        tr.appendChild(tdBook);
+        tr.appendChild(tdStatus);
+        tr.appendChild(tdIssue);
+        tr.appendChild(tdDue);
+        tr.appendChild(tdFine);
+        tr.appendChild(tdActions);
+        tbody.appendChild(tr);
+      });
+    }
+
+    loadBooks();
+    loadLoans();
+  </script>
+  <script src="ui.js"></script>
+</body>
+</html>
+  </script>
+</body>
+</html>

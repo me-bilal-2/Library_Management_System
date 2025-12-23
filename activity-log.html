@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Log - Library Management System</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h1>Library Management System</h1>
+            </div>
+            <nav>
+                <a href="admin-dashboard.html" class="nav-btn">Dashboard</a>
+                <a href="books.html" class="nav-btn">Books</a>
+                <a href="members.html" class="nav-btn">Members</a>
+                <a href="loans.html" class="nav-btn">Loans</a>
+                <a href="reports.html" class="nav-btn">Reports</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <div class="page-header">
+                <h2>Activity Log & Audit Trail</h2>
+                <p>Track all user activities and system events</p>
+            </div>
+
+            <div class="controls-row">
+                <select id="filterType" onchange="filterActivities()" class="form-control">
+                    <option value="all">All Activities</option>
+                    <option value="login">Login</option>
+                    <option value="logout">Logout</option>
+                    <option value="registration">Registration</option>
+                    <option value="password_change">Password Change</option>
+                    <option value="book_added">Book Added</option>
+                    <option value="member_added">Member Added</option>
+                    <option value="loan_issued">Loan Issued</option>
+                </select>
+
+                <input type="date" id="filterDate" onchange="filterActivities()" class="form-control">
+
+                <button class="btn-primary" onclick="clearFilters()">Clear Filters</button>
+                <button class="btn-primary btn-success" onclick="exportLog()">Export Log</button>
+                <button class="btn-primary btn-danger" onclick="clearLog()">Clear Log</button>
+            </div>
+
+            <div class="table-container">
+                <table id="activityTable">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Activity Type</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Details</th>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityTableBody">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="activityStats" class="mt-40">
+                <h3 class="mb-20">Activity Statistics</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Total Activities</h3>
+                        <div class="number" id="totalActivities">0</div>
+                        <p>All time</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Today's Activities</h3>
+                        <div class="number" id="todayActivities">0</div>
+                        <p>Last 24 hours</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Users</h3>
+                        <div class="number" id="activeUsers">0</div>
+                        <p>Unique users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Failed Logins</h3>
+                        <div class="number" id="failedLogins">0</div>
+                        <p>Security alerts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-check.js"></script>
+    <script src="activity-log.js"></script>
+</body>
+</html>
